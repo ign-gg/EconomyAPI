@@ -116,7 +116,7 @@ public class EconomyAPI extends PluginBase implements Listener {
         return false;
     }
 
-    public LinkedHashMap<String, Double> getAllMoney() {
+    public Map<String, Double> getAllMoney() {
         return this.provider.getAll();
     }
 

@@ -21,11 +21,13 @@ package me.onebone.economyapi.provider;
 import cn.nukkit.utils.Config;
 
 import java.io.File;
+import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.Map;
 
 public class YamlProvider implements Provider {
     private Config file;
-    private LinkedHashMap<String, Double> data;
+    private Map<String, Double> data;
     private boolean needSave;
 
     @Override
@@ -37,7 +39,7 @@ public class YamlProvider implements Provider {
         LinkedHashMap<String, Object> temp = (LinkedHashMap) file.getRootSection()
                 .computeIfAbsent("money", s -> new LinkedHashMap<>());
 
-        data = new LinkedHashMap<>();
+        data = Collections.synchronizedMap(new LinkedHashMap<>());
         temp.forEach((username, money) -> {
             if (money instanceof Integer) {
                 data.put(username, ((Integer) money).doubleValue());
@@ -59,7 +61,7 @@ public class YamlProvider implements Provider {
         if (needSave) {
             needSave = false;
             file.set("money", data);
-            file.save();
+            file.save(false, true);
         }
     }
 
@@ -134,7 +136,7 @@ public class YamlProvider implements Provider {
         return -1;
     }
 
-    public LinkedHashMap<String, Double> getAll() {
+    public Map<String, Double> getAll() {
         return data;
     }
 

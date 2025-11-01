@@ -19,7 +19,7 @@ package me.onebone.economyapi.provider;
  */
 
 import java.io.File;
-import java.util.LinkedHashMap;
+import java.util.Map;
 
 public interface Provider {
 
@@ -45,7 +45,7 @@ public interface Provider {
 
     double getMoney(String id);
 
-    LinkedHashMap<String, Double> getAll();
+    Map<String, Double> getAll();
 
     String getName();
 }
